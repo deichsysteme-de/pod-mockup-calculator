@@ -1,0 +1,17 @@
+{
+    "type": "scene",
+    "name": "Kuscheldecke im Hängesessel",
+    "print": [
+        9000,
+        6000
+    ],
+    "pattern": [
+        1000,
+        667
+    ],
+    "look": {
+        "mode": "multiply"
+    },
+    "pixels": 172649,
+    "calibrated_at": "2026-11-05T19:43:07+00:00"
+}

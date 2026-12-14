@@ -1,0 +1,29 @@
+{
+    "type": "flat",
+    "name": "Frühstücksbrettchen auf dem Tisch, Gravur",
+    "photo": "photo.jpg",
+    "area": {
+        "left": 204,
+        "top": 314,
+        "width": 620,
+        "height": 338
+    },
+    "print": [
+        2200,
+        1200
+    ],
+    "look": {
+        "mode": "burn",
+        "factors": [
+            0.567,
+            0.394,
+            0.228
+        ]
+    },
+    "motif": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "width": 0.89,
+        "height": 0.8
+    }
+}

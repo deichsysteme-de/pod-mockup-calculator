@@ -1,0 +1,17 @@
+{
+    "type": "scene",
+    "name": "Strandtuch über dem Hocker",
+    "print": [
+        9300,
+        4800
+    ],
+    "pattern": [
+        1000,
+        516
+    ],
+    "look": {
+        "mode": "multiply"
+    },
+    "pixels": 173641,
+    "calibrated_at": "2026-11-05T19:29:01+00:00"
+}

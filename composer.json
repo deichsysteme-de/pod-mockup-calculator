@@ -1,0 +1,41 @@
+{
+    "name": "deichsysteme/pod-mockup-calculator",
+    "description": "Local rendering of photorealistic print-on-demand product mockups: flat templates (homography) and calibrated scenes (Gray-code position maps) for curved, folded or partly occluded surfaces. Requires only PHP and GD.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["mockup", "print-on-demand", "pod", "product-image", "gd", "gray-code", "homography", "uv-map"],
+    "homepage": "https://deichsysteme.de",
+    "authors": [
+        {
+            "name": "Christian Renneberg",
+            "homepage": "https://deichsysteme.de"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-gd": "*",
+        "ext-zlib": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "suggest": {
+        "ext-curl": "Required by Calibration\\PrintfulSource (automated scene calibration via the Printful mockup generator)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Deichsysteme\\MockupCalculator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Deichsysteme\\MockupCalculator\\Tests\\": "tests/"
+        }
+    },
+    "bin": ["bin/mockup"],
+    "scripts": {
+        "test": "phpunit",
+        "examples": "@php examples/render.php",
+        "figures": "@php docs/figures.php"
+    }
+}

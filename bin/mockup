@@ -1,0 +1,146 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * This file is part of the POD Mockup Calculator.
+ *
+ * @copyright 2026 Deichsysteme, Christian Renneberg
+ * @license   MIT
+ * @link      https://deichsysteme.de
+ */
+
+declare(strict_types=1);
+
+// Command-line interface: render mockups, write test patterns, calibrate scenes and inspect templates.
+
+use Deichsysteme\MockupCalculator\Calibration\Decoder;
+use Deichsysteme\MockupCalculator\Calibration\GrayCode;
+use Deichsysteme\MockupCalculator\Image;
+use Deichsysteme\MockupCalculator\Mockup;
+use Deichsysteme\MockupCalculator\Scene;
+
+foreach ([__DIR__.'/../vendor/autoload.php', __DIR__.'/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+if (! class_exists(Mockup::class)) {
+    // Without Composer: the classes are located under src/, following the namespace.
+    spl_autoload_register(function (string $class): void {
+        $prefix = 'Deichsysteme\\MockupCalculator\\';
+        if (str_starts_with($class, $prefix)) {
+            $file = __DIR__.'/../src/'.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
+            is_file($file) && require $file;
+        }
+    });
+}
+
+const HELP = <<<'TXT'
+POD Mockup Calculator
+
+  mockup render <template> <image> <output> [--motif] [--tint=#rrggbb] [--background=#rrggbb]
+      Render an image into a template. Without --motif, <image> is a finished print file that
+      covers the whole print area. With --motif, it is a single motif that is fitted into the
+      motif box of the template. --tint recolors a single-color motif, --background puts a
+      solid color underneath (all-over print).
+
+  mockup patterns <width> <height> <dir>
+      Write the nine test patterns for calibration. Use the aspect ratio of the print file
+      and a long side of about 1000 pixels.
+
+  mockup calibrate <captures> <template> [--width=900] [--print=2700x1050] [--name=...]
+      Build a scene from the captures of the test patterns (white, black, code0 to code5,
+      blank). --width is the width of the resulting image, --print the size of the print file.
+
+  mockup map <template> <output>
+      Save the UV map of a scene as an image, for checking the calibration.
+
+  mockup info <template>
+      Show the properties of a template.
+
+TXT;
+
+$args = [];
+$opts = [];
+foreach (array_slice($argv, 1) as $arg) {
+    if (preg_match('/^--([a-z]+)(?:=(.*))?$/', $arg, $m)) {
+        $opts[$m[1]] = $m[2] ?? true;
+    } else {
+        $args[] = $arg;
+    }
+}
+$command = array_shift($args);
+$need = function (int $count) use (&$args): void {
+    if (count($args) < $count) {
+        fwrite(STDERR, HELP);
+        exit(2);
+    }
+};
+
+try {
+    switch ($command) {
+        case 'render':
+            $need(3);
+            $start = microtime(true);
+            $template = Mockup::load($args[0]);
+            // The casts keep an option given without a value a string, as renderMotif() expects under strict types.
+            $tint = isset($opts['tint']) ? (string) $opts['tint'] : null;
+            $background = isset($opts['background']) ? (string) $opts['background'] : null;
+            $image = isset($opts['motif'])
+                ? Mockup::renderMotif($template, $args[1], $tint, $background)
+                : Mockup::render($template, $args[1]);
+            Image::save($image, $args[2]);
+            printf("%s: %d x %d px in %.2f s\n", $args[2], imagesx($image), imagesy($image), microtime(true) - $start);
+            break;
+
+        case 'patterns':
+            $need(3);
+            foreach (GrayCode::write($args[2], (int) $args[0], (int) $args[1]) as $file) {
+                echo $file, "\n";
+            }
+            break;
+
+        case 'calibrate':
+            $need(2);
+            $meta = ['name' => (string) ($opts['name'] ?? basename($args[1]))];
+            if (isset($opts['print']) && preg_match('/^(\d+)x(\d+)$/', (string) $opts['print'], $m)) {
+                $meta['print'] = [(int) $m[1], (int) $m[2]];
+            }
+            $scene = Decoder::decode($args[0], (int) ($opts['width'] ?? 900), $meta);
+            $scene->save($args[1]);
+            printf("%s: %d x %d px, %d of them printed\n", $args[1], $scene->width(), $scene->height(), count($scene->index));
+            break;
+
+        case 'map':
+            $need(2);
+            $template = Mockup::load($args[0]);
+            if (! $template instanceof Scene) {
+                throw new RuntimeException('Only scenes have a UV map.');
+            }
+            Image::save($template->mapImage(), $args[1]);
+            echo $args[1], "\n";
+            break;
+
+        case 'info':
+            $need(1);
+            $template = Mockup::load($args[0]);
+            echo json_encode([
+                'name' => $template->name(),
+                'type' => $template instanceof Scene ? 'scene' : 'flat',
+                'image' => [$template->width(), $template->height()],
+                'print' => $template->printSize(),
+                'motif' => array_map(fn (float $v): float => round($v, 3), $template->motifBox()),
+                'look' => $template->look()->toArray(),
+            ] + ($template instanceof Scene ? ['pixels' => count($template->index), 'blank' => $template->blank !== null] : []),
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), "\n";
+            break;
+
+        default:
+            echo HELP;
+            exit($command === null || $command === 'help' ? 0 : 2);
+    }
+} catch (Throwable $e) {
+    fwrite(STDERR, 'Error: '.$e->getMessage()."\n");
+    exit(1);
+}

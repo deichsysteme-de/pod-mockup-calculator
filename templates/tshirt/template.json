@@ -1,0 +1,23 @@
+{
+    "type": "scene",
+    "name": "T-Shirt weiß, flach gelegt",
+    "print": [
+        1800,
+        2400
+    ],
+    "pattern": [
+        750,
+        1000
+    ],
+    "look": {
+        "mode": "multiply"
+    },
+    "motif": {
+        "cx": 0.5,
+        "cy": 0.3,
+        "width": 0.92,
+        "height": 0.4
+    },
+    "pixels": 45323,
+    "calibrated_at": "2026-11-05T22:27:55+00:00"
+}

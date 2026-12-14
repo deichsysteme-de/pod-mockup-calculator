@@ -1,0 +1,30 @@
+{
+    "type": "flat",
+    "name": "Schneidebrett rund, freigestellt, Gravur",
+    "photo": "photo.jpg",
+    "mask": "mask.png",
+    "area": {
+        "left": 156,
+        "top": 156,
+        "width": 712,
+        "height": 712
+    },
+    "print": [
+        2800,
+        2800
+    ],
+    "look": {
+        "mode": "burn",
+        "factors": [
+            0.52,
+            0.36,
+            0.22
+        ]
+    },
+    "motif": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "width": 0.68,
+        "height": 0.39
+    }
+}

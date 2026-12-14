@@ -1,0 +1,17 @@
+{
+    "type": "scene",
+    "name": "Tasse auf dem Brett",
+    "print": [
+        2700,
+        1050
+    ],
+    "pattern": [
+        1000,
+        389
+    ],
+    "look": {
+        "mode": "multiply"
+    },
+    "pixels": 96175,
+    "calibrated_at": "2026-11-05T20:28:46+00:00"
+}

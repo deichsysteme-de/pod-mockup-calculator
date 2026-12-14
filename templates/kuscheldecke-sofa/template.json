@@ -1,0 +1,17 @@
+{
+    "type": "scene",
+    "name": "Kuscheldecke auf dem Sofa, Kissen davor",
+    "print": [
+        9000,
+        6000
+    ],
+    "pattern": [
+        1000,
+        667
+    ],
+    "look": {
+        "mode": "multiply"
+    },
+    "pixels": 317490,
+    "calibrated_at": "2026-11-05T19:43:12+00:00"
+}

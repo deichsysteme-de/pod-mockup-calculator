@@ -1,0 +1,31 @@
+{
+    "type": "flat",
+    "name": "Schieferschild, freigestellt, Gravur",
+    "photo": "photo.jpg",
+    "mask": "mask.png",
+    "area": {
+        "left": 92,
+        "top": 422,
+        "width": 840,
+        "height": 240
+    },
+    "print": [
+        2240,
+        640
+    ],
+    "look": {
+        "mode": "lighten",
+        "color": [
+            196,
+            198,
+            196
+        ],
+        "strength": 0.82
+    },
+    "motif": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "width": 0.87,
+        "height": 0.7
+    }
+}
